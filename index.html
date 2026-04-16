@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dosya Yükleme Paneli</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle at top left, #117099, #b017b8);
+        }
+        .container {
+            background: radial-gradient(circle at top left, #094480, #098738);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 500px;
+            height: 150px;
+        }
+        #message {
+            margin-top: 20px;
+            color: #2ecc71;
+            font-weight: bold;
+            display: none; /* Başlangıçta gizli */
+        }
+        input[type="file"] {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Dosya Yükleme Alanı</h2>
+    <input type="file" id="fileInput">
+    <div id="message">✅ İşleminiz onaylandı!</div>
+</div>
+
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const message = document.getElementById('message');
+
+    fileInput.addEventListener('change', function() {
+        if (fileInput.files.length > 0) {
+            // Dosya seçildiğinde mesajı göster
+            message.style.display = 'block';
+        } else {
+            // Dosya seçimi iptal edilirse mesajı gizle
+            message.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
